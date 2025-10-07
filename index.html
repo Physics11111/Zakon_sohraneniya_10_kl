@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Violet Glow Research: Импульс и Законы Сохранения</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            violetglow: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+            }
+          },
+          boxShadow: {
+            'glow': '0 0 15px rgba(139, 92, 246, 0.6)'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- MathJax -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      },
+      startup: {
+        pageReady: () => {
+          return MathJax.startup.defaultPageReady().then(() => {
+            console.log('MathJax is ready');
+          });
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #e6e6ff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.7;
+    }
+    .glow-text {
+      text-shadow: 0 0 10px #8b5cf6, 0 0 20px #8b5cf6;
+    }
+    .card {
+      background: rgba(30, 25, 50, 0.75);
+      border: 1px solid #8b5cf6;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .formula {
+      background: rgba(45, 40, 70, 0.6);
+      padding: 0.75rem;
+      border-left: 3px solid #8b5cf6;
+      margin: 1rem 0;
+      font-size: 1.1rem;
+      overflow-x: auto;
+    }
+    .example {
+      background: rgba(35, 30, 60, 0.8);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1.2rem 0;
+    }
+    .highlight {
+      color: #c4b5fd;
+      font-weight: bold;
+    }
+    .formula-block {
+      background: rgba(50, 45, 75, 0.7);
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+      border: 1px solid #7c3aed;
+    }
+    /* Стили для MathJax */
+    .mjx-chtml {
+      color: #e6e6ff !important;
+    }
+    .collision-type {
+      border-left: 4px solid;
+      padding-left: 1rem;
+      margin: 1.5rem 0;
+    }
+    .elastic {
+      border-left-color: #10b981;
+    }
+    .inelastic {
+      border-left-color: #ef4444;
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8">
+
+  <div class="max-w-4xl mx-auto">
+    <!-- Заголовок -->
+    <header class="text-center mb-10">
+      <h1 class="text-3xl md:text-4xl font-bold glow-text mb-3">Violet Glow Research</h1>
+      <p class="text-xl text-violetglow-300">Конспект-урок по физике</p>
+      <p class="text-lg">Импульс. Законы сохранения энергии и импульса</p>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+
+      <!-- 1. Импульс тела -->
+      <section class="card">
+        <h2 class="text-2xl font-bold text-violetglow-300 mb-3">1. Импульс тела</h2>
+        <p>Импульс (количество движения) — векторная физическая величина, характеризующая движение тела.</p>
+        <div class="formula">
+          \( \vec{p} = m \vec{v} \)
+        </div>
+        <p>где:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>\( m \) — масса тела (кг),</li>
+          <li>\( \vec{v} \) — скорость тела (м/с),</li>
+          <li>\( \vec{p} \) — импульс (кг·м/с).</li>
+        </ul>
+        <p class="mt-2"><span class="highlight">Важно:</span> Импульс направлен так же, как и скорость.</p>
+      </section>
+
+      <!-- 2. Закон сохранения импульса -->
+      <section class="card">
+        <h2 class="text-2xl font-bold text-violetglow-300 mb-3">2. Закон сохранения импульса</h2>
+        <p>В замкнутой системе тел (на которую не действуют внешние силы или их сумма равна нулю) векторная сумма импульсов всех тел остаётся постоянной:</p>
+        <div class="formula">
+          \( \vec{p}_{\text{до}} = \vec{p}_{\text{после}} \)
+        </div>
+        <p>Этот закон выполняется <span class="highlight">только для замкнутых систем</span>.</p>
+        <p><span class="highlight">Следствие:</span> Закон сохранения импульса является следствием <span class="highlight">однородности пространства</span> (физические законы одинаковы в любой точке пространства).</p>
+      </section>
+
+      <!-- 3. Упругие и неупругие столкновения -->
+      <section class="card">
+        <h2 class="text-2xl font-bold text-violetglow-300 mb-3">3. Типы столкновений</h2>
+
+        <div class="collision-type elastic">
+          <h3 class="font-semibold text-violetglow-200 text-xl">Абсолютно упругий удар</h3>
+          <p>Сохраняются:</p>
+          <ul class="list-disc pl-5">
+            <li>импульс,</li>
+            <li>механическая энергия.</li>
+          </ul>
+          <p>Пример: столкновение бильярдных шаров, атомов, молекул.</p>
+          
+          <div class="formula-block">
+            <p class="font-semibold mb-2">Формулы для абсолютно упругого удара:</p>
+            <p>Закон сохранения импульса:</p>
+            <div class="formula">
+              \( m_1\vec{v}_1 + m_2\vec{v}_2 = m_1\vec{u}_1 + m_2\vec{u}_2 \)
+            </div>
+            <p>Закон сохранения энергии:</p>
+            <div class="formula">
+              \( \frac{m_1v_1^2}{2} + \frac{m_2v_2^2}{2} = \frac{m_1u_1^2}{2} + \frac{m_2u_2^2}{2} \)
+            </div>
+            <p>Скорости после удара (для центрального удара):</p>
+            <div class="formula">
+              \( u_1 = \frac{(m_1 - m_2)v_1 + 2m_2v_2}{m_1 + m_2} \)
+            </div>
+            <div class="formula">
+              \( u_2 = \frac{(m_2 - m_1)v_2 + 2m_1v_1}{m_1 + m_2} \)
+            </div>
+          </div>
+          
+          <div class="example">
+            <p class="font-semibold">Частный случай:</p>
+            <p>Если два тела одинаковой массы (\( m_1 = m_2 \)) движутся навстречу с одинаковыми скоростями — они <span class="highlight">обмениваются скоростями</span>.</p>
+            <p>При \( m_1 = m_2 \) и \( v_2 = 0 \):</p>
+            <div class="formula">
+              \( u_1 = 0, \quad u_2 = v_1 \)
+            </div>
+            <p>Первое тело останавливается, второе начинает двигаться со скоростью первого.</p>
+          </div>
+        </div>
+
+        <div class="collision-type inelastic">
+          <h3 class="font-semibold text-violetglow-200 text-xl">Абсолютно неупругий удар</h3>
+          <p>Сохраняется:</p>
+          <ul class="list-disc pl-5">
+            <li>импульс,</li>
+          </ul>
+          <p>Механическая энергия <span class="highlight">не сохраняется</span> (часть превращается во внутреннюю энергию, тепло, деформацию).</p>
+          <p>Пример: пластилиновый шарик, прилипающий к стене; столкновение автомобилей.</p>
+          
+          <div class="formula-block">
+            <p class="font-semibold mb-2">Формулы для абсолютно неупругого удара:</p>
+            <p>Закон сохранения импульса:</p>
+            <div class="formula">
+              \( m_1\vec{v}_1 + m_2\vec{v}_2 = (m_1 + m_2)\vec{u} \)
+            </div>
+            <p>Скорость после удара:</p>
+            <div class="formula">
+              \( \vec{u} = \frac{m_1\vec{v}_1 + m_2\vec{v}_2}{m_1 + m_2} \)
+            </div>
+            <p>Потеря механической энергии:</p>
+            <div class="formula">
+              \( \Delta E = \frac{m_1m_2}{2(m_1 + m_2)}(\vec{v}_1 - \vec{v}_2)^2 \)
+            </div>
+            <p>Коэффициент восстановления для неупругого удара: \( k = 0 \)</p>
+          </div>
+          
+          <div class="example">
+            <p class="font-semibold">Частный случай:</p>
+            <p>Если тело массой \( m \) со скоростью \( v \) сталкивается с покоящимся телом такой же массы — после удара оба движутся вместе со скоростью:</p>
+            <div class="formula">
+              \( u = \frac{m \cdot v + m \cdot 0}{m + m} = \frac{v}{2} \)
+            </div>
+            <p>Потеря механической энергии:</p>
+            <div class="formula">
+              \( \Delta E = \frac{m \cdot m}{2(m + m)}(v - 0)^2 = \frac{m}{4}v^2 = \frac{1}{2} \cdot \frac{mv^2}{2} \)
+            </div>
+            <p>Теряется ровно половина начальной кинетической энергии.</p>
+          </div>
+        </div>
+
+        <div class="formula-block mt-4">
+          <p class="font-semibold mb-2">Общий случай: Частично упругий удар</p>
+          <p>Коэффициент восстановления Ньютона:</p>
+          <div class="formula">
+            \( k = \frac{u_2 - u_1}{v_1 - v_2} \)
+          </div>
+          <p>где:</p>
+          <ul class="list-disc pl-5">
+            <li>\( k = 1 \) — абсолютно упругий удар</li>
+            <li>\( 0 < k < 1 \) — частично упругий удар</li>
+            <li>\( k = 0 \) — абсолютно неупругий удар</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Механическая энергия -->
+      <section class="card">
+        <h2 class="text-2xl font-bold text-violetglow-300 mb-3">4. Механическая энергия</h2>
+
+        <h3 class="font-semibold mt-3">Кинетическая энергия</h3>
+        <p>Энергия движения:</p>
+        <div class="formula">
+          \( E_k = \frac{mv^2}{2} \)
+        </div>
+
+        <h3 class="font-semibold mt-3">Потенциальная энергия</h3>
+        <ul class="space-y-2 mt-2">
+          <li>В поле тяготения у поверхности Земли: \( E_p = mgh \)</li>
+          <li>Упругой деформации (пружина): \( E_p = \frac{kx^2}{2} \)</li>
+        </ul>
+
+        <h3 class="font-semibold mt-4">Закон сохранения механической энергии</h3>
+        <p>Выполняется, если в системе действуют <span class="highlight">только консервативные силы</span> (тяжести, упругости), а неконсервативные (трение, сопротивление) отсутствуют.</p>
+        <div class="formula">
+          \( E_{k1} + E_{p1} = E_{k2} + E_{p2} \)
+        </div>
+        <p><span class="highlight">Следствие:</span> Закон сохранения энергии — следствие <span class="highlight">однородности времени</span> (физические законы не меняются со временем).</p>
+      </section>
+
+      <!-- 5. Работа и энергия -->
+      <section class="card">
+        <h2 class="text-2xl font-bold text-violetglow-300 mb-3">5. Работа сил и энергия</h2>
+        <p>Работа консервативных сил (например, силы тяжести) равна <span class="highlight">убыли потенциальной энергии</span>:</p>
+        <div class="formula">
+          \( A_{\text{конс}} = -\Delta E_p = E_{p1} - E_{p2} \)
+        </div>
+        <p>Пример: при подъёме тела на высоту \( h \) сила тяжести совершает отрицательную работу:</p>
+        <div class="formula">
+          \( A_{\text{тяж}} = -mgh \)
+        </div>
+      </section>
+
+      <!-- 6. Примеры решений -->
+      <section class="card">
+        <h2 class="text-2xl font-bold text-violetglow-300 mb-4">6. Примеры решений задач</h2>
+
+        <div class="example">
+          <p><span class="font-semibold">Задача:</span> Импульс системы из двух тел: \( m_1 = 2\,\text{кг}, v_1 = 4\,\text{м/с}; m_2 = 3\,\text{кг}, v_2 = -2\,\text{м/с} \).</p>
+          <p><span class="font-semibold">Решение:</span></p>
+          <p>\( p = m_1 v_1 + m_2 v_2 = 2 \cdot 4 + 3 \cdot (-2) = 8 - 6 = 2\,\text{кг·м/с} \)</p>
+        </div>
+
+        <div class="example">
+          <p><span class="font-semibold">Задача:</span> Кинетическая энергия тела массой 1 кг при скорости 10 м/с.</p>
+          <p>\( E_k = \frac{1 \cdot 10^2}{2} = \frac{100}{2} = 50\,\text{Дж} \)</p>
+        </div>
+
+        <div class="example">
+          <p><span class="font-semibold">Задача:</span> Потенциальная энергия тела массой 2 кг на высоте 5 м.</p>
+          <p>\( E_p = mgh = 2 \cdot 10 \cdot 5 = 100\,\text{Дж} \) (при \( g \approx 10\,\text{м/с}^2 \))</p>
+        </div>
+
+        <div class="example">
+          <p><span class="font-semibold">Задача:</span> Два тела (2 кг и 3 кг) движутся навстречу: \( v_1 = 3\,\text{м/с}, v_2 = -2\,\text{м/с} \).</p>
+          <p>\( p = 2 \cdot 3 + 3 \cdot (-2) = 6 - 6 = 0\,\text{кг·м/с} \)</p>
+        </div>
+        
+        <div class="example">
+          <p><span class="font-semibold">Задача:</span> Абсолютно неупругий удар: тело m₁=2кг (v₁=3м/с) сталкивается с m₂=3кг (v₂=1м/с) в том же направлении.</p>
+          <p><span class="font-semibold">Решение:</span></p>
+          <p>Скорость после удара:</p>
+          <p>\( u = \frac{m_1v_1 + m_2v_2}{m_1 + m_2} = \frac{2 \cdot 3 + 3 \cdot 1}{2 + 3} = \frac{6 + 3}{5} = 1.8\,\text{м/с} \)</p>
+          <p>Потеря энергии:</p>
+          <p>\( \Delta E = \frac{m_1m_2}{2(m_1 + m_2)}(v_1 - v_2)^2 = \frac{2 \cdot 3}{2 \cdot 5}(3 - 1)^2 = \frac{6}{10} \cdot 4 = 2.4\,\text{Дж} \)</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Подпись -->
+    <footer class="mt-12 text-center text-violetglow-400 text-sm pb-6">
+      Учитель физики: Кунгозин Даулет Багдашұлы
+    </footer>
+  </div>
+
+  <script>
+    // Перерендеринг формул после загрузки страницы
+    document.addEventListener('DOMContentLoaded', function() {
+      // Проверяем, загружен ли MathJax
+      if (window.MathJax) {
+        // Перерендерим формулы
+        MathJax.typesetPromise().catch(function(err) {
+          console.log('MathJax typeset error:', err);
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
